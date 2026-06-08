@@ -205,5 +205,6 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-
-Assets/Sounds/
+# Ignore sound assets
+TheGhostHunter/Assets/Sounds/
+TheGhostHunter/Assets/Sounds.meta
