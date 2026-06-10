@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 582ec3ccd4db8e945b9e53e15bc89e46, type: 3}
+  m_Name: GhostData_BlackNeon
+  m_EditorClassIdentifier: 
+  ghostType: 7
+  ghostColor: 4
+  rewardCoin: 700
+  killCountIndex: 7
+  moveSpeed: 1
+  prefab: {fileID: 4908427575742884005, guid: fb863d54352d46d4aa2e7f659136e127, type: 3}

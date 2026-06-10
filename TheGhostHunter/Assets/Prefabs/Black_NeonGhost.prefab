@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4908427575742883994}
   - component: {fileID: 4908427575742883995}
   - component: {fileID: 4908427575742884004}
+  - component: {fileID: 910000000000000002}
   m_Layer: 8
   m_Name: Black_NeonGhost
   m_TagString: Untagged
@@ -108,3 +109,17 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3, y: 3.5}
   m_EdgeRadius: 0
+--- !u!114 &910000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4908427575742884005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a76cf93a37025646bf2d8c924cbf801, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 0}
+  reduceGhostSpeedMultiplier: 0.5

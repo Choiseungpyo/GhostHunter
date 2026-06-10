@@ -438,155 +438,155 @@ public class Ghost : MonoBehaviour
 
     void KillGhost()
     {
-        //if (Input.GetMouseButtonDown(0))
-        //{
-        //    Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        //    RaycastHit2D hit = Physics2D.Raycast(pos, transform.forward, 0f);
-        //    if (hit.collider != null)
-        //    {
-        //        int ghostNum;
-        //        //Debug.Log("클릭한 오브젝트 이름 : " + hit.collider.name);
-        //        ghostNum = returnGhostNum(hit.collider.name);
-        //        if (SceneManager.GetActiveScene().name == "Title") //Title에서는 총알 색깔 상관없이 유령 쏘면 죽도록 함.
-        //        {
-        //            if (hit.collider.gameObject.name == "Ghost1")
-        //            {
-        //                //사운드
-        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+        if (Input.GetMouseButtonDown(0))
+        {
+            Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            RaycastHit2D hit = Physics2D.Raycast(pos, transform.forward, 0f);
+            if (hit.collider != null)
+            {
+                int ghostNum;
+                //Debug.Log("클릭한 오브젝트 이름 : " + hit.collider.name);
+                ghostNum = returnGhostNum(hit.collider.name);
+                if (SceneManager.GetActiveScene().name == "Title") //Title에서는 총알 색깔 상관없이 유령 쏘면 죽도록 함.
+                {
+                    if (hit.collider.gameObject.name == "Ghost1")
+                    {
+                        //사운드
+                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-        //                //Debug.Log("Main Scene 이동");
-        //                Invoke("LoadStartGame", 0.5f);
-        //                return;
-        //            }
-        //            else if (hit.collider.gameObject.name == "Ghost2")
-        //            {
-        //                //사운드
-        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+                        //Debug.Log("Main Scene 이동");
+                        Invoke("LoadStartGame", 0.5f);
+                        return;
+                    }
+                    else if (hit.collider.gameObject.name == "Ghost2")
+                    {
+                        //사운드
+                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-        //                //Debug.Log("Tutorial Scene 이동");
-        //                Invoke("LoadTutorial", 0.5f);
-        //                return;
-        //            }
-        //            else if (hit.collider.gameObject.name == "Ghost3")
-        //            {
-        //                //사운드
-        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+                        //Debug.Log("Tutorial Scene 이동");
+                        Invoke("LoadTutorial", 0.5f);
+                        return;
+                    }
+                    else if (hit.collider.gameObject.name == "Ghost3")
+                    {
+                        //사운드
+                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-        //                //Debug.Log("게임 종료");
-        //                Invoke("LoadQuitGame", 0.5f);
-        //                return;
-        //            }
-        //        }
-        //        //Debug.Log(hit.collider.name);
-        //        if (CompareGhostColorToWool(ghostNum) == true) //총알과 유령이 색깔이 같을 경우
-        //        {
-        //            //사운드
-        //            if (ghostNum == 5) //고양이
-        //            {
-        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Cat"));
-        //            }
-        //            else
-        //            {
-        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
-        //            }
+                        //Debug.Log("게임 종료");
+                        Invoke("LoadQuitGame", 0.5f);
+                        return;
+                    }
+                }
+                //Debug.Log(hit.collider.name);
+                if (CompareGhostColorToWool(ghostNum) == true) //총알과 유령이 색깔이 같을 경우
+                {
+                    //사운드
+                    if (ghostNum == 5) //고양이
+                    {
+                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Cat"));
+                    }
+                    else
+                    {
+                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+                    }
 
-        //            killedGhostCnt[CheckKilledGhostSprite(hit.collider.GetComponent<SpriteRenderer>().sprite.name)] += 1;
-        //            totalKilledGhostCnt += 1;
-        //            Item.instance.coin += CheckKilledGhostPrice(ghostNum);
-        //            //Debug.Log("Coin :" + Item.instance.coin);
-        //            //Debug.Log(hit.collider.name + "을 죽였습니다.");
-        //            ResetGhostAttribute(ghostNum);
-        //        }
-        //        else //총알과 유령의 색깔이 다를 경우 -> Hp 1 감소
-        //        {
-        //            //사운드
-        //            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Hit"));
+                    killedGhostCnt[CheckKilledGhostSprite(hit.collider.GetComponent<SpriteRenderer>().sprite.name)] += 1;
+                    totalKilledGhostCnt += 1;
+                    Item.instance.coin += CheckKilledGhostPrice(ghostNum);
+                    //Debug.Log("Coin :" + Item.instance.coin);
+                    //Debug.Log(hit.collider.name + "을 죽였습니다.");
+                    ResetGhostAttribute(ghostNum);
+                }
+                else //총알과 유령의 색깔이 다를 경우 -> Hp 1 감소
+                {
+                    //사운드
+                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Hit"));
 
-        //            StartCoroutine("ViewHitEffect");
-        //            Player.instance.hp -= 1;
-        //            //Debug.Log("Hp :" + Player.instance.hp);
-        //        }
-        //    }
-        //}
+                    StartCoroutine("ViewHitEffect");
+                    Player.instance.hp -= 1;
+                    //Debug.Log("Hp :" + Player.instance.hp);
+                }
+            }
+        }
 
 
         //모바일 터치 
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
+        //if (Input.touchCount > 0)
+        //{
+        //    Touch touch = Input.GetTouch(0);
 
-            if (touch.phase == TouchPhase.Began)
-            {
-                Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                RaycastHit2D hit = Physics2D.Raycast(pos, transform.forward, 0f);
-                if (hit.collider != null)
-                {
-                    int ghostNum;
-                    //Debug.Log("클릭한 오브젝트 이름 : " + hit.collider.name);
-                    ghostNum = returnGhostNum(hit.collider.name);
-                    if (SceneManager.GetActiveScene().name == "Title") //Title에서는 총알 색깔 상관없이 유령 쏘면 죽도록 함.
-                    {
-                        if (hit.collider.gameObject.name == "Ghost1")
-                        {
-                            //사운드
-                            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+        //    if (touch.phase == TouchPhase.Began)
+        //    {
+        //        Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        //        RaycastHit2D hit = Physics2D.Raycast(pos, transform.forward, 0f);
+        //        if (hit.collider != null)
+        //        {
+        //            int ghostNum;
+        //            //Debug.Log("클릭한 오브젝트 이름 : " + hit.collider.name);
+        //            ghostNum = returnGhostNum(hit.collider.name);
+        //            if (SceneManager.GetActiveScene().name == "Title") //Title에서는 총알 색깔 상관없이 유령 쏘면 죽도록 함.
+        //            {
+        //                if (hit.collider.gameObject.name == "Ghost1")
+        //                {
+        //                    //사운드
+        //                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-                            //Debug.Log("Main Scene 이동");
-                            Invoke("LoadStartGame", 0.5f);
-                            return;
-                        }
-                        else if (hit.collider.gameObject.name == "Ghost2")
-                        {
-                            //사운드
-                            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+        //                    //Debug.Log("Main Scene 이동");
+        //                    Invoke("LoadStartGame", 0.5f);
+        //                    return;
+        //                }
+        //                else if (hit.collider.gameObject.name == "Ghost2")
+        //                {
+        //                    //사운드
+        //                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-                            //Debug.Log("Tutorial Scene 이동");
-                            Invoke("LoadTutorial", 0.5f);
-                            return;
-                        }
-                        else if (hit.collider.gameObject.name == "Ghost3")
-                        {
-                            //사운드
-                            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+        //                    //Debug.Log("Tutorial Scene 이동");
+        //                    Invoke("LoadTutorial", 0.5f);
+        //                    return;
+        //                }
+        //                else if (hit.collider.gameObject.name == "Ghost3")
+        //                {
+        //                    //사운드
+        //                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
 
-                            //Debug.Log("게임 종료");
-                            Invoke("LoadQuitGame", 0.5f);
-                            return;
-                        }
-                    }
-                    //Debug.Log(hit.collider.name);
-                    if (CompareGhostColorToWool(ghostNum) == true) //총알과 유령이 색깔이 같을 경우
-                    {
-                        //사운드
-                        if (ghostNum == 5) //고양이
-                        {
-                            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Cat"));
-                        }
-                        else
-                        {
-                            SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
-                        }
+        //                    //Debug.Log("게임 종료");
+        //                    Invoke("LoadQuitGame", 0.5f);
+        //                    return;
+        //                }
+        //            }
+        //            //Debug.Log(hit.collider.name);
+        //            if (CompareGhostColorToWool(ghostNum) == true) //총알과 유령이 색깔이 같을 경우
+        //            {
+        //                //사운드
+        //                if (ghostNum == 5) //고양이
+        //                {
+        //                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Cat"));
+        //                }
+        //                else
+        //                {
+        //                    SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Attack"));
+        //                }
 
-                        killedGhostCnt[CheckKilledGhostSprite(hit.collider.GetComponent<SpriteRenderer>().sprite.name)] += 1;
-                        totalKilledGhostCnt += 1;
-                        Item.instance.coin += CheckKilledGhostPrice(ghostNum);
-                        //Debug.Log("Coin :" + Item.instance.coin);
-                        //Debug.Log(hit.collider.name + "을 죽였습니다.");
-                        ResetGhostAttribute(ghostNum);
-                    }
-                    else //총알과 유령의 색깔이 다를 경우 -> Hp 1 감소
-                    {
-                        //사운드
-                        SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Hit"));
+        //                killedGhostCnt[CheckKilledGhostSprite(hit.collider.GetComponent<SpriteRenderer>().sprite.name)] += 1;
+        //                totalKilledGhostCnt += 1;
+        //                Item.instance.coin += CheckKilledGhostPrice(ghostNum);
+        //                //Debug.Log("Coin :" + Item.instance.coin);
+        //                //Debug.Log(hit.collider.name + "을 죽였습니다.");
+        //                ResetGhostAttribute(ghostNum);
+        //            }
+        //            else //총알과 유령의 색깔이 다를 경우 -> Hp 1 감소
+        //            {
+        //                //사운드
+        //                SoundManager.instance.PlaySound(SoundManager.instance.SelectSound("Hit"));
 
-                        StartCoroutine("ViewHitEffect");
-                        Player.instance.hp -= 1;
-                        //Debug.Log("Hp :" + Player.instance.hp);
-                    }
-                }
+        //                StartCoroutine("ViewHitEffect");
+        //                Player.instance.hp -= 1;
+        //                //Debug.Log("Hp :" + Player.instance.hp);
+        //            }
+        //        }
 
-            }
-        }
+        //    }
+        //}
     }
 
     bool CompareGhostColorToWool(int ghostNum)

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6913678836387413842}
   - component: {fileID: 2692978128096919980}
   - component: {fileID: 2607591540817298955}
+  - component: {fileID: 910000000000000001}
   m_Layer: 8
   m_Name: Red_DefaultGhost
   m_TagString: Untagged
@@ -108,3 +109,17 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.3893785, y: 3.67}
   m_EdgeRadius: 0
+--- !u!114 &910000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7180730465049588411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49ecf2b7f70b927468894176804328b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 0}
+  reduceGhostSpeedMultiplier: 0.5

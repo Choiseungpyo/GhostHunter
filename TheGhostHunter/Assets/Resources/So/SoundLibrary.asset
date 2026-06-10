@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f9e8c9a75444e641b661c1b85a648c3, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: 
+  bgmClips:
+  - type: 0
+    clip: {fileID: 8300000, guid: 08627ae775974fe44814e54b4f00f27f, type: 3}
+  sfxClips:
+  - type: 0
+    clip: {fileID: 8300000, guid: 5bcbf9a2250f7734c98de18cc32f3c9a, type: 3}
+    volume: 1
+    startTime: 1
+  - type: 1
+    clip: {fileID: 8300000, guid: 852c8fc95b772bf4ab9c29abb9cc9d5e, type: 3}
+    volume: 1
+    startTime: 0
+  - type: 2
+    clip: {fileID: 8300000, guid: bb090104059465c42ad42371df9ceb75, type: 3}
+    volume: 1
+    startTime: 0
+  - type: 3
+    clip: {fileID: 8300000, guid: 1c606d07c9c2e9141adfaf3b36e91aa2, type: 3}
+    volume: 1
+    startTime: 1
+  - type: 4
+    clip: {fileID: 8300000, guid: 22857cd2488914b4b90328c36372cfa5, type: 3}
+    volume: 1
+    startTime: 0
+  - type: 5
+    clip: {fileID: 8300000, guid: 79d360cbf26000a45bce2c4cde55e6d2, type: 3}
+    volume: 0.7
+    startTime: 0
+  - type: 6
+    clip: {fileID: 8300000, guid: 6e3ca659f7043f0429e2eb633f8c2cdc, type: 3}
+    volume: 0.7
+    startTime: 1
+  - type: 7
+    clip: {fileID: 8300000, guid: e0c38e7c4189fa1458aaebabc4e86adc, type: 3}
+    volume: 0.7
+    startTime: 0
