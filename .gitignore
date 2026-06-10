@@ -205,5 +205,8 @@ dmypy.json
 # Pyre type checker
 .pyre/
 
-**/Assets/Sounds/
-**/Assets/Sounds.meta
+**/Assets/05.Sounds/
+**/Assets/05.Sounds.meta
+
+**/Assets/Resources/
+**/Assets/Resources.meta
